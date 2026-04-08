@@ -1,0 +1,47 @@
+paths:
+  incoming_dir:   /var/spool/mail2line/incoming
+  processing_dir: /var/spool/mail2line/processing
+  failed_dir:     /var/spool/mail2line/failed
+  dedupe_file:    /var/lib/mail2line/dedupe.jsonl
+  log_file:       /var/log/mail2line/app.log
+
+line:
+  channel_access_token: "YOUR_CHANNEL_ACCESS_TOKEN"
+  # api_endpoint: https://api.line.me/v2/bot/message/push  # optional override
+  destinations:
+    - id: "Uxxxxxxxxxxxxxxxxxxxx"
+      required: true
+    - id: "Uyyyyyyyyyyyyyyyyyyyy"
+      required: false
+
+mail:
+  max_body_utf16_units: 3000
+  append_truncated_suffix: true
+  truncated_suffix: "...(truncated)"
+  subject_fallback: "(no subject)"
+  body_empty_behavior: "subject_only"
+  quote_removal:
+    remove_gt_lines: true
+    remove_on_wrote: true
+    remove_original_message: true
+
+retry:
+  max_attempts: 3
+  intervals_seconds: [5, 15]
+  retry_on_statuses: [429, 500, 502, 503, 504]
+  retry_on_timeout: true
+  treat_409_as_success: true
+  use_line_retry_key: true
+
+failure_mail:
+  enabled: true
+  from: "mail2line@example.com"
+  to:   "you@example.com"
+  # sendmail_path: /usr/sbin/sendmail
+
+retention:
+  dedupe_days: 30
+  failed_spool_days: 7
+
+logging:
+  level: "info"

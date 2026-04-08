@@ -1,0 +1,10 @@
+/var/log/mail2line/app.log {
+    weekly
+    rotate 26
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0600 root root
+    sharedscripts
+}
